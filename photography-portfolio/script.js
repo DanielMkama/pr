@@ -12,6 +12,33 @@ const GALLERY_QUERIES = {
   things: '*[_type == "photo" && category == "things"]',
 };
 
+// `overflow: hidden` on <body> alone doesn't reliably stop background
+// scrolling on mobile Safari, which makes the page appear to jump/lose its
+// position once an overlay (mobile menu, lightbox) closes. Pinning the body
+// in place at its current scroll offset and restoring it on close avoids that.
+let scrollLockCount = 0;
+let lockedScrollY = 0;
+
+function lockScroll() {
+  if (scrollLockCount === 0) {
+    lockedScrollY = window.scrollY;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${lockedScrollY}px`;
+    document.body.style.width = '100%';
+  }
+  scrollLockCount += 1;
+}
+
+function unlockScroll() {
+  scrollLockCount = Math.max(0, scrollLockCount - 1);
+  if (scrollLockCount === 0) {
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.width = '';
+    window.scrollTo(0, lockedScrollY);
+  }
+}
+
 function heartSvg() {
   return '<svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>';
 }
@@ -108,6 +135,33 @@ document.querySelectorAll('[data-filter]').forEach((link) => {
   });
 });
 
+// ---------- Mobile menu ----------
+
+const menuToggle = document.querySelector('.menu-toggle');
+const mainNav = document.querySelector('.main-nav');
+const navClose = document.querySelector('.nav-close');
+
+function openMobileNav() {
+  mainNav.classList.add('nav-open');
+  menuToggle.setAttribute('aria-expanded', 'true');
+  lockScroll();
+}
+
+function closeMobileNav() {
+  mainNav.classList.remove('nav-open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  unlockScroll();
+}
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener('click', openMobileNav);
+  navClose?.addEventListener('click', closeMobileNav);
+
+  mainNav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMobileNav);
+  });
+}
+
 const subscribeForm = document.querySelector('.subscribe-form');
 if (subscribeForm) {
   subscribeForm.addEventListener('submit', (e) => {
@@ -146,12 +200,12 @@ function openLightbox(startIndex) {
   lightboxIndex = startIndex;
   showLightboxImage();
   lightbox.classList.add('open');
-  document.body.style.overflow = 'hidden';
+  lockScroll();
 }
 
 function closeLightbox() {
   lightbox.classList.remove('open');
-  document.body.style.overflow = '';
+  unlockScroll();
 }
 
 function showPrev() {

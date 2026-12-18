@@ -12,8 +12,9 @@
 <body data-gallery="places">
   <header class="site-header">
     <nav class="main-nav">
+      <button class="nav-close" aria-label="Close menu" type="button">&times;</button>
       <div class="nav-item">
-        <a href="people.html" class="nav-link">People</a>
+        <a href="people.html" class="nav-link nav-link--expandable">People</a>
         <div class="submenu">
           <a href="people.html#portraits">Portraits</a>
           <a href="people.html#lifestyle">Lifestyle</a>
@@ -32,10 +33,13 @@
         <a href="#about" class="nav-link">About</a>
       </div>
       <div class="nav-item">
-        <a href="#contact" class="nav-link">Connect</a>
+        <a href="connect.html" class="nav-link">Connect</a>
       </div>
     </nav>
     <a href="index.html" class="logo">DANIEL MKAMA</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" type="button">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
   </header>
 
   <main>
