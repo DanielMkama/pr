@@ -149,6 +149,7 @@ body {
   width: 100%;
   height: auto;
   display: block;
+  cursor: pointer;
   transition: transform 0.5s ease;
 }
 
@@ -300,4 +301,199 @@ body {
 .social-icons svg {
   width: 22px;
   height: 22px;
+}
+
+/* ---------- Lightbox ---------- */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 3rem 6rem;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-media {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lightbox-image {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  cursor: pointer;
+  margin: 0 auto;
+}
+
+.lightbox-like,
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: fixed;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #111111;
+  z-index: 1002;
+}
+
+.lightbox-like {
+  top: 2.5rem;
+  left: 2.5rem;
+}
+
+.lightbox-like svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #111111;
+  stroke-width: 1.6;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.lightbox-like.liked svg {
+  fill: #e8303f;
+  stroke: #e8303f;
+}
+
+.lightbox-close {
+  top: 2rem;
+  right: 2.5rem;
+  font-size: 2rem;
+  line-height: 1;
+  color: #888888;
+}
+
+.lightbox-close:hover {
+  color: #111111;
+}
+
+.lightbox-prev,
+.lightbox-next {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  padding: 0.5rem;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  opacity: 1;
+}
+
+.lightbox-prev {
+  left: 1.5rem;
+}
+
+.lightbox-next {
+  right: 1.5rem;
+}
+
+/* ---------- Connect page ---------- */
+
+.connect-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.connect-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.connect-heading {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.45;
+  color: #111111;
+  margin-bottom: 2.25rem;
+}
+
+.connect-text {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #2a2a2a;
+  max-width: 480px;
+  margin: 0 auto 1.1rem;
+}
+
+.connect-text strong {
+  font-weight: 700;
+}
+
+.connect-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 2rem 0 2.75rem;
+}
+
+.connect-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 280px;
+  max-width: 80vw;
+  padding: 1rem 1.5rem;
+  border-radius: 4px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.connect-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.connect-btn.whatsapp {
+  background: linear-gradient(135deg, #78a9b5, #4f7c8a);
+}
+
+.connect-btn.instagram {
+  background: linear-gradient(135deg, #5b4b9e 0%, #9c4f8f 55%, #e08a4f 100%);
+}
+
+.connect-email {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #111111;
+  line-height: 1.8;
+}
+
+.connect-email a {
+  color: inherit;
+  text-decoration: underline;
 }

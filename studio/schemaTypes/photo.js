@@ -38,6 +38,13 @@ export default {
       type: 'number',
       description: 'Lower numbers show first in the gallery.',
     },
+    {
+      name: 'featured',
+      title: 'Featured on home page',
+      type: 'boolean',
+      description: 'Turn this on to include the photo in the curated home page selection, regardless of category.',
+      initialValue: false,
+    },
   ],
   preview: {
     select: { title: 'alt', media: 'image', subtitle: 'category' },
