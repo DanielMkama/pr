@@ -573,10 +573,6 @@ body {
   display: none;
 }
 
-.nav-item--shop {
-  display: none;
-}
-
 .nav-back {
   display: none;
 }
@@ -631,10 +627,6 @@ body {
   .nav-item {
     width: 100%;
     position: static;
-  }
-
-  .main-nav.nav-open .nav-item--shop {
-    display: block;
   }
 
   .main-nav.nav-open .nav-link {
