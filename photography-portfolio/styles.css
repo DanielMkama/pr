@@ -573,6 +573,14 @@ body {
   display: none;
 }
 
+.nav-item--shop {
+  display: none;
+}
+
+.nav-back {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .site-header {
     grid-template-columns: auto 1fr auto;
@@ -625,6 +633,10 @@ body {
     position: static;
   }
 
+  .main-nav.nav-open .nav-item--shop {
+    display: block;
+  }
+
   .main-nav.nav-open .nav-link {
     font-family: 'EB Garamond', Georgia, serif;
     font-weight: 700;
@@ -642,6 +654,48 @@ body {
 
   .main-nav.nav-open .submenu {
     display: none;
+  }
+
+  .main-nav.nav-open.show-people .nav-item:not(.nav-item--people) {
+    display: none;
+  }
+
+  .main-nav.nav-open.show-people .nav-item--people .nav-link--expandable {
+    display: none;
+  }
+
+  .main-nav.nav-open.show-people .submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    position: static;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .main-nav.nav-open.show-people .submenu a {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: normal;
+    text-transform: none;
+    color: #16202b;
+  }
+
+  .main-nav.nav-open.show-people .nav-back {
+    display: block;
+    position: fixed;
+    top: 1.5rem;
+    left: 1.6rem;
+    z-index: 2001;
+    background: none;
+    border: none;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #16202b;
+    cursor: pointer;
   }
 }
 

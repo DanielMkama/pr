@@ -140,6 +140,8 @@ document.querySelectorAll('[data-filter]').forEach((link) => {
 const menuToggle = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('.main-nav');
 const navClose = document.querySelector('.nav-close');
+const navBack = document.querySelector('.nav-back');
+const peopleLink = document.querySelector('.nav-link--expandable');
 
 function openMobileNav() {
   mainNav.classList.add('nav-open');
@@ -149,6 +151,7 @@ function openMobileNav() {
 
 function closeMobileNav() {
   mainNav.classList.remove('nav-open');
+  mainNav.classList.remove('show-people');
   menuToggle.setAttribute('aria-expanded', 'false');
   unlockScroll();
 }
@@ -157,7 +160,22 @@ if (menuToggle && mainNav) {
   menuToggle.addEventListener('click', openMobileNav);
   navClose?.addEventListener('click', closeMobileNav);
 
+  // In the mobile overlay, tapping "People" reveals the Portraits/Lifestyle
+  // sub-list in place instead of navigating away; "« Back" returns to the
+  // main list. On desktop (no nav-open) it behaves as a normal link.
+  peopleLink?.addEventListener('click', (e) => {
+    if (mainNav.classList.contains('nav-open')) {
+      e.preventDefault();
+      mainNav.classList.add('show-people');
+    }
+  });
+
+  navBack?.addEventListener('click', () => {
+    mainNav.classList.remove('show-people');
+  });
+
   mainNav.querySelectorAll('a').forEach((link) => {
+    if (link === peopleLink) return;
     link.addEventListener('click', closeMobileNav);
   });
 }
