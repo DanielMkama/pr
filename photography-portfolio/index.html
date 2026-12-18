@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photography Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Special+Elite&family=Volkhov:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="main-nav">
+      <div class="nav-item">
+        <a href="#work" class="nav-link" data-filter="people-group">People</a>
+        <div class="submenu">
+          <a href="#work" data-filter="portraits">Portraits</a>
+          <a href="#work" data-filter="lifestyle">Lifestyle</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#work" class="nav-link" data-filter="places">Places</a>
+      </div>
+      <div class="nav-item">
+        <a href="#work" class="nav-link" data-filter="things">Things</a>
+      </div>
+      <div class="nav-item">
+        <a href="#contact" class="nav-link">Clients</a>
+      </div>
+      <div class="nav-item">
+        <a href="#about" class="nav-link">About</a>
+      </div>
+      <div class="nav-item">
+        <a href="#contact" class="nav-link">Connect</a>
+      </div>
+    </nav>
+    <a href="#" class="logo">DANIEL MKAMA</a>
+  </header>
+
+  <main>
+    <section id="work" class="masonry">
+      <!--
+        Replace each src below with your own photo, e.g. "images/your-photo.jpg".
+        Keep the figure/img/button structure so the hover + like icon still work.
+      -->
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port1/800/1000" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port2/800/650" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port3/800/1100" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port4/800/900" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port5/800/700" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port6/800/1000" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port7/800/750" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port8/800/950" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port9/800/600" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port10/800/1050" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port11/800/850" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port12/800/700" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port13/800/950" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port14/800/650" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port15/800/1000" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port16/800/750" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port17/800/900" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port18/800/600" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port19/800/1050" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item">
+        <img src="https://picsum.photos/seed/port20/800/850" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="about">
+    <h2 class="footer-heading">Get notified with new projects, gear and stories.</h2>
+    <form class="subscribe-form" id="contact">
+      <input type="email" placeholder="Email Address" aria-label="Email Address" required />
+      <button type="submit">Subscribe</button>
+    </form>
+
+    <h3 class="social-heading">Daniel Mkama On Social Media</h3>
+    <div class="social-icons">
+      <a href="#" aria-label="YouTube">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#000"/><path d="M10 8.3l6.2 3.7-6.2 3.7z" fill="#fff"/></svg>
+      </a>
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="#000" stroke="none"/></svg>
+      </a>
+      <a href="#" aria-label="Threads">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round"><path d="M12.3 2.5c-5.4 0-8.8 3.4-8.8 9.5s3.4 9.5 8.8 9.5c4.6 0 7.4-2.3 7.4-5.6 0-2.4-1.5-3.8-3.9-3.8-1.9 0-3.1 1-3.1 2.5 0 1.1.7 1.9 1.9 1.9"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
