@@ -384,6 +384,7 @@ body {
   height: auto;
   cursor: pointer;
   margin: 0 auto;
+  will-change: transform;
 }
 
 .lightbox-like,

@@ -218,6 +218,43 @@ function showLightboxImage() {
   lightboxLike.classList.toggle('liked', !!liked);
 }
 
+const LIGHTBOX_FLY_MS = 380;
+
+// The thumbnail belonging to whichever photo is currently shown, so the
+// fly animation always matches the photo's own grid slot — wherever
+// prev/next has navigated to — not just the one first clicked.
+function getActiveThumbImg() {
+  return lightboxItems[lightboxIndex]?.querySelector('img') || null;
+}
+
+// Classic FLIP: instantly place the (already laid-out) lightbox image at
+// the thumbnail's position/size via transform, then transition that
+// transform back to none so it visibly flies from the thumbnail to its
+// centered spot.
+function flyImageIn() {
+  const thumb = getActiveThumbImg();
+  const endRect = lightboxImage.getBoundingClientRect();
+  if (!thumb || !endRect.width || !endRect.height) return;
+
+  const startRect = thumb.getBoundingClientRect();
+  const scaleX = startRect.width / endRect.width;
+  const scaleY = startRect.height / endRect.height;
+  const dx = (startRect.left + startRect.width / 2) - (endRect.left + endRect.width / 2);
+  const dy = (startRect.top + startRect.height / 2) - (endRect.top + endRect.height / 2);
+
+  lightboxImage.style.transition = 'none';
+  lightboxImage.style.transform = `translate(${dx}px, ${dy}px) scale(${scaleX}, ${scaleY})`;
+
+  // Force the browser to paint the starting transform before animating,
+  // otherwise it just sees the final state and skips straight to it.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      lightboxImage.style.transition = `transform ${LIGHTBOX_FLY_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+      lightboxImage.style.transform = 'translate(0, 0) scale(1)';
+    });
+  });
+}
+
 function openLightbox(startIndex) {
   lightboxItems = getVisibleItems();
   if (!lightboxItems.length) return;
@@ -225,14 +262,45 @@ function openLightbox(startIndex) {
   showLightboxImage();
   lightbox.classList.add('open');
   lockScroll();
+
+  if (lightboxImage.complete) {
+    flyImageIn();
+  } else {
+    lightboxImage.addEventListener('load', flyImageIn, { once: true });
+  }
 }
 
 function closeLightbox() {
+  if (!lightbox.classList.contains('open') || lightbox.classList.contains('closing')) return;
   if (lightbox.contains(document.activeElement)) {
     document.activeElement.blur();
   }
-  lightbox.classList.remove('open');
-  unlockScroll();
+
+  const thumb = getActiveThumbImg();
+  const startRect = lightboxImage.getBoundingClientRect();
+
+  if (thumb && startRect.width && startRect.height) {
+    const endRect = thumb.getBoundingClientRect();
+    const scaleX = endRect.width / startRect.width;
+    const scaleY = endRect.height / startRect.height;
+    const dx = (endRect.left + endRect.width / 2) - (startRect.left + startRect.width / 2);
+    const dy = (endRect.top + endRect.height / 2) - (startRect.top + startRect.height / 2);
+
+    lightbox.classList.add('closing');
+    lightboxImage.style.transition = `transform ${LIGHTBOX_FLY_MS}ms cubic-bezier(0.4, 0, 0.2, 1)`;
+    lightboxImage.style.transform = `translate(${dx}px, ${dy}px) scale(${scaleX}, ${scaleY})`;
+
+    window.setTimeout(() => {
+      lightbox.classList.remove('open');
+      lightbox.classList.remove('closing');
+      lightboxImage.style.transition = 'none';
+      lightboxImage.style.transform = 'none';
+      unlockScroll();
+    }, LIGHTBOX_FLY_MS);
+  } else {
+    lightbox.classList.remove('open');
+    unlockScroll();
+  }
 }
 
 function showPrev() {
