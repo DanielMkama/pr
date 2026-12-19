@@ -241,6 +241,18 @@ body {
   margin-bottom: 2.25rem;
 }
 
+@media (max-width: 640px) {
+  .site-footer {
+    padding: 0 1rem;
+  }
+
+  .footer-heading {
+    font-size: clamp(8px, 2.9vw, 15px);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+}
+
 .subscribe-form {
   display: flex;
   justify-content: center;
