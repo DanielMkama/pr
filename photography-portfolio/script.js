@@ -139,12 +139,14 @@ document.querySelectorAll('[data-filter]').forEach((link) => {
 
 const menuToggle = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('.main-nav');
+const navOverlay = document.querySelector('.nav-overlay');
 const navClose = document.querySelector('.nav-close');
 const navBack = document.querySelector('.nav-back');
 const peopleLink = document.querySelector('.nav-link--expandable');
 
 function openMobileNav() {
   mainNav.classList.add('nav-open');
+  navOverlay?.classList.add('nav-open');
   menuToggle.setAttribute('aria-expanded', 'true');
   lockScroll();
 }
@@ -152,6 +154,7 @@ function openMobileNav() {
 function closeMobileNav() {
   mainNav.classList.remove('nav-open');
   mainNav.classList.remove('show-people');
+  navOverlay?.classList.remove('nav-open');
   menuToggle.setAttribute('aria-expanded', 'false');
   unlockScroll();
 }
@@ -159,6 +162,13 @@ function closeMobileNav() {
 if (menuToggle && mainNav) {
   menuToggle.addEventListener('click', openMobileNav);
   navClose?.addEventListener('click', closeMobileNav);
+  navOverlay?.addEventListener('click', closeMobileNav);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mainNav.classList.contains('nav-open')) {
+      closeMobileNav();
+    }
+  });
 
   // In the mobile overlay, tapping "People" reveals the Portraits/Lifestyle
   // sub-list in place instead of navigating away; "« Back" returns to the
