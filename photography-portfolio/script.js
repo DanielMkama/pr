@@ -40,7 +40,7 @@ async function fetchPhotos() {
   const page = document.body.dataset.gallery || 'home';
   const baseQuery = GALLERY_QUERIES[page] || GALLERY_QUERIES.home;
   const query = encodeURIComponent(
-    `${baseQuery} | order(order asc, _createdAt desc){_id, category, album, alt, "imageUrl": image.asset->url}`
+    `${baseQuery} | order(order asc, _createdAt desc){_id, category, "album": album->title, alt, "imageUrl": image.asset->url}`
   );
   const url = `https://${SANITY_PROJECT_ID}.apicdn.sanity.io/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?query=${query}`;
 
