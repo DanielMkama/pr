@@ -606,6 +606,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 190px;
+  max-width: 80vw;
   padding: 0.65rem 1.4rem;
   font-family: 'Quicksand', sans-serif;
   font-weight: 700;
@@ -658,6 +660,7 @@ body {
   }
 
   .connect-btn {
+    width: 160px;
     padding: 0.55rem 1rem;
     font-size: 0.6rem;
   }
