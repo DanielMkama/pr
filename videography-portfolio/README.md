@@ -15,6 +15,18 @@ of overwriting anything already here.
 - `andrea-website/public/faicon-site.jpg` — site favicon.
 - `studio/schemaTypes/index.js` — the Sanity schema index from the source
   project's Studio.
+- `sanity-content/videography-projects.json` — the 5 real `project` documents
+  (Mafao Village Cafe, Short Films, African Leadership College of Higher
+  Education, Grabbit, TC Daily Mauritius) pulled live from the source site's
+  Sanity dataset (project `ed20a4ra`, dataset `production`) via its public
+  Query API, reshaped into the exact object shape `window.FALLBACK_PROJECTS`
+  in `js/data.js` uses — so it can drop straight in to replace that demo data.
+  This is a point-in-time snapshot taken 2026-12-19; media URLs point at
+  Sanity's CDN and stay valid independent of this snapshot.
+- `sanity-content/videography-projects-raw-sanity-export.json` — the same 5
+  documents in their raw Sanity form (asset references, not resolved URLs),
+  kept in case you want to import them directly into a Sanity Studio dataset
+  instead.
 
 ## Known gap
 
