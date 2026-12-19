@@ -67,7 +67,7 @@ body {
   line-height: 14px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #0006;
+  color: #000000;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -100,7 +100,7 @@ body {
   line-height: 14px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #0006;
+  color: #000000;
   text-decoration: none;
   transition: opacity 0.2s ease;
 }
