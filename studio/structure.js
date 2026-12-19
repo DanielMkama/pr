@@ -37,32 +37,64 @@ function categorySection(S, category, title) {
     );
 }
 
+// Videography is a separate document type ("videoProject") from the
+// photography side's "photo"/"album", so the two never mix — this just
+// gives it its own top-level folder.
+function videographySection(S) {
+  return S.listItem()
+    .title('Videography')
+    .child(
+      S.list()
+        .title('Videography')
+        .items([
+          S.listItem()
+            .title('All Video Projects')
+            .child(
+              S.documentTypeList('videoProject')
+                .title('Video Projects')
+                .defaultOrdering([{ field: 'order', direction: 'asc' }])
+                .initialValueTemplates([S.initialValueTemplateItem('video-project')])
+            ),
+        ])
+    );
+}
+
+function photographySection(S) {
+  return S.listItem()
+    .title('Photography')
+    .child(
+      S.list()
+        .title('Photography')
+        .items([
+          S.listItem()
+            .title('Home (Featured)')
+            .child(
+              S.documentList()
+                .title('Featured on Home')
+                .filter('_type == "photo" && featured == true')
+                .defaultOrdering([{ field: 'order', direction: 'asc' }])
+                .initialValueTemplates([S.initialValueTemplateItem('photo-featured')])
+            ),
+          S.listItem()
+            .title('People')
+            .child(
+              S.list()
+                .title('People')
+                .items([categorySection(S, 'portraits', 'Portraits'), categorySection(S, 'lifestyle', 'Lifestyle')])
+            ),
+          categorySection(S, 'places', 'Places'),
+          categorySection(S, 'things', 'Things'),
+          S.divider(),
+          S.listItem().title('All Albums').child(S.documentTypeList('album').title('All Albums')),
+          S.listItem().title('All Photos').child(S.documentTypeList('photo').title('All Photos')),
+        ])
+    );
+}
+
 export const structure = (S) =>
   S.list()
-    .title('Photos')
-    .items([
-      S.listItem()
-        .title('Home (Featured)')
-        .child(
-          S.documentList()
-            .title('Featured on Home')
-            .filter('_type == "photo" && featured == true')
-            .defaultOrdering([{ field: 'order', direction: 'asc' }])
-            .initialValueTemplates([S.initialValueTemplateItem('photo-featured')])
-        ),
-      S.listItem()
-        .title('People')
-        .child(
-          S.list()
-            .title('People')
-            .items([categorySection(S, 'portraits', 'Portraits'), categorySection(S, 'lifestyle', 'Lifestyle')])
-        ),
-      categorySection(S, 'places', 'Places'),
-      categorySection(S, 'things', 'Things'),
-      S.divider(),
-      S.listItem().title('All Albums').child(S.documentTypeList('album').title('All Albums')),
-      S.listItem().title('All Photos').child(S.documentTypeList('photo').title('All Photos')),
-    ]);
+    .title('Content')
+    .items([photographySection(S), videographySection(S)]);
 
 // Pre-fills category/album depending on which folder something is created
 // from, so the author never has to set it manually.
@@ -93,5 +125,11 @@ export const templates = [
       featured: false,
       album: { _type: 'reference', _ref: params.albumId },
     }),
+  },
+  {
+    id: 'video-project',
+    title: 'Video Project',
+    schemaType: 'videoProject',
+    value: {},
   },
 ];
