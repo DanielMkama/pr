@@ -710,6 +710,11 @@ body {
   margin: 0 auto 1.5rem;
 }
 
+.about-text a {
+  color: #000000;
+  text-decoration: underline;
+}
+
 .about-signoff {
   font-family: 'Raleway', sans-serif;
   font-weight: 400;
