@@ -200,8 +200,14 @@ if (subscribeForm) {
 const lightbox = document.getElementById('lightbox');
 const lightboxImage = document.querySelector('.lightbox-image');
 const lightboxLike = document.querySelector('.lightbox-like');
+const lightboxAlbum = document.querySelector('.lightbox-album');
+const lightboxCounter = document.querySelector('.lightbox-counter');
 let lightboxItems = [];
 let lightboxIndex = 0;
+
+function capitalize(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
 
 // Groups the clicked photo belongs to, most specific first: its own
 // album (the same place/thing/person, multiple shots) if it has one,
@@ -230,6 +236,15 @@ function showLightboxImage() {
 
   const liked = item.querySelector('.like-btn')?.classList.contains('liked');
   lightboxLike.classList.toggle('liked', !!liked);
+
+  if (lightboxAlbum) {
+    const label = item.dataset.album || (item.dataset.category && capitalize(item.dataset.category));
+    lightboxAlbum.textContent = label || '';
+  }
+
+  if (lightboxCounter) {
+    lightboxCounter.textContent = `${lightboxIndex + 1}/${lightboxItems.length}`;
+  }
 }
 
 const LIGHTBOX_FLY_MS = 380;

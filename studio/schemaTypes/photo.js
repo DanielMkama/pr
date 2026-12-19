@@ -33,6 +33,12 @@ export default {
       },
     },
     {
+      name: 'album',
+      title: 'Album',
+      type: 'string',
+      description: 'Groups photos of the same place, thing or person/session together. Give every shot that belongs together the exact same text here (e.g. "Eiffel Tower, Paris") — the lightbox will then only flip through photos sharing this value. Leave blank to fall back to grouping by Category.',
+    },
+    {
       name: 'order',
       title: 'Order',
       type: 'number',
@@ -47,6 +53,13 @@ export default {
     },
   ],
   preview: {
-    select: { title: 'alt', media: 'image', subtitle: 'category' },
+    select: { title: 'alt', media: 'image', category: 'category', album: 'album' },
+    prepare({ title, media, category, album }) {
+      return {
+        title,
+        media,
+        subtitle: [category, album].filter(Boolean).join(' · '),
+      };
+    },
   },
 };
