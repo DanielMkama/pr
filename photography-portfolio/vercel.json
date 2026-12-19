@@ -1,3 +1,7 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/people/portraits", "destination": "/people.html" },
+    { "source": "/people/lifestyle", "destination": "/people.html" }
+  ]
 }

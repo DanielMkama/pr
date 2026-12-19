@@ -89,11 +89,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   const photos = await fetchPhotos();
   renderPhotos(photos);
 
-  // On the People page, a #portraits or #lifestyle hash (from a nav link
-  // elsewhere on the site) pre-applies that sub-filter on load.
+  // On the People page, arriving via /people/portraits or /people/lifestyle
+  // (or the older #portraits / #lifestyle hash) pre-applies that sub-filter.
+  const path = window.location.pathname.replace(/\/$/, '');
+  const pathSub = path.endsWith('/portraits') ? 'portraits' : path.endsWith('/lifestyle') ? 'lifestyle' : null;
   const hash = window.location.hash.replace('#', '');
-  if (hash === 'portraits' || hash === 'lifestyle') {
-    applyFilter(hash);
+  const sub = pathSub || (hash === 'portraits' || hash === 'lifestyle' ? hash : null);
+  if (sub) {
+    applyFilter(sub);
   }
 });
 
