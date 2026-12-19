@@ -252,7 +252,9 @@ body {
 
 .subscribe-form input {
   flex: 1;
-  padding: 0.95rem 1.4rem;
+  box-sizing: border-box;
+  height: 56px;
+  padding: 0 1.4rem;
   border: 1px solid #ddd;
   border-radius: 6px;
   font-family: 'EB Garamond', Georgia, serif;
@@ -266,9 +268,10 @@ body {
 }
 
 .subscribe-form button {
-  width: 238px;
-  height: 37px;
-  padding: 0;
+  flex: 1;
+  box-sizing: border-box;
+  height: 56px;
+  padding: 0 1.5rem;
   background: #000000;
   color: #ffffff;
   border: none;
@@ -280,7 +283,6 @@ body {
   text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
-  flex-shrink: 0;
   transition: opacity 0.2s ease;
 }
 
