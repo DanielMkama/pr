@@ -633,6 +633,14 @@ body {
   background: linear-gradient(135deg, #5b4b9e 0%, #9c4f8f 55%, #e08a4f 100%);
 }
 
+.connect-btn.youtube {
+  background: linear-gradient(135deg, #ff4e4e, #cc1f1f);
+}
+
+.connect-btn.substack {
+  background: linear-gradient(135deg, #ff7a3d, #ff6719);
+}
+
 .connect-email {
   font-family: 'Quicksand', sans-serif;
   font-weight: 700;
