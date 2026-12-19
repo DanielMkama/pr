@@ -448,7 +448,16 @@ body {
   pointer-events: none;
 }
 
+.lightbox-album-counter {
+  margin-left: 0.5rem;
+  font-weight: 400;
+  color: #888888;
+}
+
 .lightbox-counter {
+  /* Shown next to the album name on desktop instead; the mobile media
+     query below switches this back on and hides the inline one. */
+  display: none;
   position: fixed;
   bottom: 2.9rem;
   left: 50%;
@@ -513,7 +522,12 @@ body {
     max-width: 50%;
   }
 
+  .lightbox-album-counter {
+    display: none;
+  }
+
   .lightbox-counter {
+    display: block;
     bottom: 1.3rem;
     font-size: 0.75rem;
   }
