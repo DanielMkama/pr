@@ -700,26 +700,26 @@ body {
 }
 
 .about-text {
-  font-family: 'Raleway', sans-serif;
+  font-family: 'Inter', Helvetica, Arial, sans-serif;
   font-weight: 400;
-  font-size: 12px;
-  line-height: 21px;
-  color: #000000;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #333333;
   max-width: 600px;
   margin: 0 auto 1.5rem;
 }
 
 .about-signoff {
-  font-family: 'Raleway', sans-serif;
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 21px;
-  color: #000000;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #111111;
   margin: 2.25rem auto 2.5rem;
 }
 
 .about-signoff strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .about-cta {
@@ -727,12 +727,14 @@ body {
   align-items: center;
   justify-content: center;
   padding: 0.9rem 2rem;
-  background: #5c7a8a;
+  background: #000000;
   color: #ffffff;
-  font-family: 'Raleway', sans-serif;
-  font-weight: 500;
-  font-size: 0.85rem;
-  letter-spacing: 0.02em;
+  border-radius: 6px;
+  font-family: 'Inter', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* ---------- Mobile header / nav ---------- */
