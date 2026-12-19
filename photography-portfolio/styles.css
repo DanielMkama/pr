@@ -431,8 +431,7 @@ body {
 
 .lightbox-prev,
 .lightbox-next {
-  top: 50%;
-  transform: translateY(-50%);
+  bottom: 2.5rem;
   font-size: 1.4rem;
   padding: 0.5rem;
   opacity: 0.6;
@@ -445,11 +444,11 @@ body {
 }
 
 .lightbox-prev {
-  left: 1.5rem;
+  left: 2.5rem;
 }
 
 .lightbox-next {
-  right: 1.5rem;
+  right: 2.5rem;
 }
 
 @media (max-width: 640px) {
@@ -479,16 +478,17 @@ body {
 
   .lightbox-prev,
   .lightbox-next {
+    bottom: 1.1rem;
     font-size: 1.1rem;
     padding: 0.4rem;
   }
 
   .lightbox-prev {
-    left: 0.4rem;
+    left: 1.1rem;
   }
 
   .lightbox-next {
-    right: 0.4rem;
+    right: 1.1rem;
   }
 }
 
