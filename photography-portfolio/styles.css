@@ -9,7 +9,7 @@ html {
   overscroll-behavior-y: none;
 }
 
-html.nav-locked {
+html.scroll-locked {
   overflow: hidden;
 }
 

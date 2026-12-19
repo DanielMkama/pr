@@ -12,30 +12,23 @@ const GALLERY_QUERIES = {
   things: '*[_type == "photo" && category == "things"]',
 };
 
-// `overflow: hidden` on <body> alone doesn't reliably stop background
-// scrolling on mobile Safari, which makes the page appear to jump/lose its
-// position once an overlay (mobile menu, lightbox) closes. Pinning the body
-// in place at its current scroll offset and restoring it on close avoids that.
+// Both overlays this guards (mobile nav drawer, lightbox) are fully
+// opaque and cover the whole screen, so there's never any exposed
+// background left for a touch to scroll. A plain overflow lock is
+// enough, and unlike pinning <body> to its scroll offset (which fights
+// with mobile browsers' dynamic address bar and makes the page jump
+// once the overlay closes) it never touches scroll position at all.
 let scrollLockCount = 0;
-let lockedScrollY = 0;
 
 function lockScroll() {
-  if (scrollLockCount === 0) {
-    lockedScrollY = window.scrollY;
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${lockedScrollY}px`;
-    document.body.style.width = '100%';
-  }
   scrollLockCount += 1;
+  document.documentElement.classList.add('scroll-locked');
 }
 
 function unlockScroll() {
   scrollLockCount = Math.max(0, scrollLockCount - 1);
   if (scrollLockCount === 0) {
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.width = '';
-    window.scrollTo(0, lockedScrollY);
+    document.documentElement.classList.remove('scroll-locked');
   }
 }
 
@@ -148,12 +141,7 @@ function openMobileNav() {
   mainNav.classList.add('nav-open');
   navOverlay?.classList.add('nav-open');
   menuToggle.setAttribute('aria-expanded', 'true');
-  // The drawer covers the full screen, so there's no exposed background
-  // left for a touch to scroll — a plain overflow lock is enough, and
-  // unlike lockScroll() (used for the lightbox) it never moves the body
-  // or touches scrollY, so there's nothing to "restore" and nothing that
-  // can jump the page when the drawer closes.
-  document.documentElement.classList.add('nav-locked');
+  lockScroll();
 }
 
 function closeMobileNav() {
@@ -164,7 +152,7 @@ function closeMobileNav() {
   mainNav.classList.remove('show-people');
   navOverlay?.classList.remove('nav-open');
   menuToggle.setAttribute('aria-expanded', 'false');
-  document.documentElement.classList.remove('nav-locked');
+  unlockScroll();
 }
 
 if (menuToggle && mainNav) {
@@ -240,6 +228,9 @@ function openLightbox(startIndex) {
 }
 
 function closeLightbox() {
+  if (lightbox.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
   lightbox.classList.remove('open');
   unlockScroll();
 }
