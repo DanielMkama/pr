@@ -152,6 +152,13 @@ function openMobileNav() {
 }
 
 function closeMobileNav() {
+  // A focused link/button inside the drawer keeps focus as it slides
+  // off-screen, which makes mobile browsers auto-scroll the page to
+  // keep that (now invisible) element in view. Blurring it first stops
+  // that fight with unlockScroll()'s own scroll restore below.
+  if (mainNav.contains(document.activeElement)) {
+    document.activeElement.blur();
+  }
   mainNav.classList.remove('nav-open');
   mainNav.classList.remove('show-people');
   navOverlay?.classList.remove('nav-open');
