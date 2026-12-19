@@ -803,11 +803,11 @@ body.about-page .site-header {
 }
 
 .work-title {
-  font-family: 'Raleway', sans-serif;
+  font-family: 'Volkhov', Georgia, serif;
   font-weight: 700;
-  font-size: 12px;
-  line-height: 21px;
-  color: #000000;
+  font-size: 1.8rem;
+  line-height: 1.3;
+  color: #111111;
   text-align: center;
   margin-bottom: 1.5rem;
 }
@@ -817,25 +817,12 @@ body.about-page .site-header {
 }
 
 .work-section-title {
-  font-family: 'Raleway', sans-serif;
+  font-family: 'Volkhov', Georgia, serif;
   font-weight: 700;
-  font-size: 12px;
-  line-height: 21px;
-  color: #000000;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  color: #111111;
   margin-bottom: 1rem;
-}
-
-.work-lede {
-  font-family: 'Raleway', sans-serif;
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 21px;
-  color: #000000;
-  margin: 1.5rem 0 1.25rem;
-}
-
-.work-section-title + .work-lede {
-  margin-top: 0;
 }
 
 .work-text {
@@ -854,6 +841,14 @@ body.about-page .site-header {
 @media (max-width: 640px) {
   .work-main {
     padding: 2.5rem 1.25rem 4.5rem;
+  }
+
+  .work-title {
+    font-size: 1.4rem;
+  }
+
+  .work-section-title {
+    font-size: 1.05rem;
   }
 }
 
