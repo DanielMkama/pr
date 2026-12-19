@@ -606,16 +606,15 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 190px;
+  width: 280px;
   max-width: 80vw;
-  padding: 0.65rem 1.4rem;
+  padding: 0.7rem 1.5rem;
   font-family: 'Quicksand', sans-serif;
   font-weight: 700;
-  font-size: 0.7rem;
+  font-size: 1rem;
   letter-spacing: 0.06em;
   color: #ffffff;
   text-decoration: none;
-  white-space: nowrap;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -660,9 +659,8 @@ body {
   }
 
   .connect-btn {
-    width: 160px;
-    padding: 0.55rem 1rem;
-    font-size: 0.6rem;
+    padding: 0.55rem 1.5rem;
+    font-size: 0.9rem;
   }
 
   .connect-email {
