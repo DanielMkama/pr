@@ -91,6 +91,14 @@ a {
   text-transform: uppercase;
 }
 
+.close-link {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 .footer-left {
   display: flex;
   align-items: baseline;
