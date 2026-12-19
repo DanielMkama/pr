@@ -202,8 +202,13 @@ const lightboxLike = document.querySelector('.lightbox-like');
 let lightboxItems = [];
 let lightboxIndex = 0;
 
-function getVisibleItems() {
-  return Array.from(document.querySelectorAll('.masonry-item:not(.filtered-out)'));
+// With no category, every visible item counts (pages/placeholders that
+// don't tag categories); with one, only items from that same album so
+// prev/next stays within the photo you actually opened.
+function getVisibleItems(category) {
+  const items = Array.from(document.querySelectorAll('.masonry-item:not(.filtered-out)'));
+  if (!category) return items;
+  return items.filter((item) => item.dataset.category === category);
 }
 
 function showLightboxImage() {
@@ -255,8 +260,8 @@ function flyImageIn() {
   });
 }
 
-function openLightbox(startIndex) {
-  lightboxItems = getVisibleItems();
+function openLightbox(items, startIndex) {
+  lightboxItems = items;
   if (!lightboxItems.length) return;
   lightboxIndex = startIndex;
   showLightboxImage();
@@ -317,9 +322,10 @@ document.addEventListener('click', (e) => {
   const img = e.target.closest('.masonry-item img');
   if (!img) return;
 
-  const items = getVisibleItems();
-  const index = items.indexOf(img.closest('.masonry-item'));
-  if (index !== -1) openLightbox(index);
+  const item = img.closest('.masonry-item');
+  const items = getVisibleItems(item.dataset.category);
+  const index = items.indexOf(item);
+  if (index !== -1) openLightbox(items, index);
 });
 
 // Clicking the zoomed image again returns to the grid view (no further zoom).
