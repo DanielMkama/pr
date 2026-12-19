@@ -826,12 +826,13 @@ body.about-page .site-header {
 }
 
 .work-lede {
-  font-family: 'Inter', Helvetica, Arial, sans-serif;
+  font-family: 'Raleway', sans-serif;
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: 12px;
+  line-height: 21px;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: #111111;
+  color: #000000;
   margin: 1.5rem 0 1rem;
 }
 
@@ -840,24 +841,24 @@ body.about-page .site-header {
 }
 
 .work-text {
-  font-family: 'Inter', Helvetica, Arial, sans-serif;
+  font-family: 'Raleway', sans-serif;
   font-weight: 400;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: #333333;
+  font-size: 12px;
+  line-height: 21px;
+  color: #000000;
   margin-bottom: 1.1rem;
 }
 
 .work-text a {
-  color: #111111;
+  color: #000000;
 }
 
 .work-list {
-  font-family: 'Inter', Helvetica, Arial, sans-serif;
+  font-family: 'Raleway', sans-serif;
   font-weight: 400;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: #333333;
+  font-size: 12px;
+  line-height: 21px;
+  color: #000000;
   margin: 0 0 1.1rem 1.25rem;
   padding: 0;
 }
@@ -892,10 +893,6 @@ body.about-page .site-header {
     font-size: 1.05rem;
   }
 
-  .work-text,
-  .work-list {
-    font-size: 0.88rem;
-  }
 }
 
 /* ---------- Mobile header / nav ---------- */
