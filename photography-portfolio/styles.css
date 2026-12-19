@@ -9,6 +9,10 @@ html {
   overscroll-behavior-y: none;
 }
 
+html.nav-locked {
+  overflow: hidden;
+}
+
 body {
   background: #ffffff;
   color: #111111;
@@ -264,7 +268,7 @@ body {
 
 .subscribe-form input {
   flex: 1;
-  padding: 0.95rem 1.4rem;
+  padding: 0.55rem 1.4rem;
   border: 1px solid #ddd;
   border-radius: 6px;
   font-family: 'EB Garamond', Georgia, serif;

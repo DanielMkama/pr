@@ -148,14 +148,15 @@ function openMobileNav() {
   mainNav.classList.add('nav-open');
   navOverlay?.classList.add('nav-open');
   menuToggle.setAttribute('aria-expanded', 'true');
-  lockScroll();
+  // The drawer covers the full screen, so there's no exposed background
+  // left for a touch to scroll — a plain overflow lock is enough, and
+  // unlike lockScroll() (used for the lightbox) it never moves the body
+  // or touches scrollY, so there's nothing to "restore" and nothing that
+  // can jump the page when the drawer closes.
+  document.documentElement.classList.add('nav-locked');
 }
 
 function closeMobileNav() {
-  // A focused link/button inside the drawer keeps focus as it slides
-  // off-screen, which makes mobile browsers auto-scroll the page to
-  // keep that (now invisible) element in view. Blurring it first stops
-  // that fight with unlockScroll()'s own scroll restore below.
   if (mainNav.contains(document.activeElement)) {
     document.activeElement.blur();
   }
@@ -163,7 +164,7 @@ function closeMobileNav() {
   mainNav.classList.remove('show-people');
   navOverlay?.classList.remove('nav-open');
   menuToggle.setAttribute('aria-expanded', 'false');
-  unlockScroll();
+  document.documentElement.classList.remove('nav-locked');
 }
 
 if (menuToggle && mainNav) {
