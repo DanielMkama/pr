@@ -867,18 +867,6 @@ body.about-page .site-header {
   margin-bottom: 0.35rem;
 }
 
-.work-divider {
-  border: none;
-  border-top: 1px solid #ececec;
-  margin: 3rem 0;
-}
-
-.work-cta {
-  display: inline-flex;
-  margin-top: 1.5rem;
-  text-decoration: none;
-}
-
 @media (max-width: 640px) {
   .work-main {
     padding: 2.5rem 1.25rem 4.5rem;
