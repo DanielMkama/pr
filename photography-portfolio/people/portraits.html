@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portraits — Daniel Mkama Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Special+Elite&family=Volkhov:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=21" />
+</head>
+<body data-gallery="people">
+  <header class="site-header">
+    <div class="nav-overlay"></div>
+    <nav class="main-nav">
+      <button class="nav-close" aria-label="Close menu" type="button">&times;</button>
+      <button class="nav-back" type="button"><span class="nav-chevron">&laquo;</span> Back</button>
+      <div class="nav-item nav-item--people">
+        <a href="#work" class="nav-link nav-link--expandable" data-filter="people-group">People</a>
+        <div class="submenu">
+          <a href="#work" data-filter="portraits">Portraits</a>
+          <a href="#work" data-filter="lifestyle">Lifestyle</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/places.html" class="nav-link">Places</a>
+      </div>
+      <div class="nav-item">
+        <a href="/things.html" class="nav-link">Things</a>
+      </div>
+      <div class="nav-item">
+        <a href="#contact" class="nav-link">Clients</a>
+      </div>
+      <div class="nav-item">
+        <a href="#about" class="nav-link">About</a>
+      </div>
+      <div class="nav-item">
+        <a href="/connect.html" class="nav-link">Connect</a>
+      </div>
+    </nav>
+    <a href="/index.html" class="logo">DANIEL MKAMA</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" type="button">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section id="work" class="masonry">
+      <!--
+        This page shows People/Portraits/Lifestyle photos.
+        Replace each src below with your own photo, e.g. "images/your-photo.jpg",
+        until Sanity content is live. Keep the figure/img/button structure so the
+        hover + like icon still work.
+
+        data-album groups photos of the same person/session: give every shot
+        from that session the same data-album value (it's just a label, any
+        text works) and clicking into the lightbox will only flip through
+        that group, not every portrait or lifestyle photo on the page. Once
+        Sanity content loads, this comes from an "album" field on each photo
+        there instead.
+      -->
+      <figure class="masonry-item" data-category="portraits" data-album="Sarah - Studio Session">
+        <img src="https://picsum.photos/seed/person25/800/1000" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item" data-category="lifestyle" data-album="Morning Routine">
+        <img src="https://picsum.photos/seed/person26/800/650" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item" data-category="portraits" data-album="Sarah - Studio Session">
+        <img src="https://picsum.photos/seed/person27/800/1100" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item" data-category="lifestyle" data-album="Morning Routine">
+        <img src="https://picsum.photos/seed/person28/800/900" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item" data-category="portraits" data-album="Sarah - Studio Session">
+        <img src="https://picsum.photos/seed/person29/800/700" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item" data-category="lifestyle" data-album="Morning Routine">
+        <img src="https://picsum.photos/seed/person30/800/1000" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item" data-category="portraits" data-album="James - Outdoor Shoot">
+        <img src="https://picsum.photos/seed/person31/800/750" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item" data-category="lifestyle" data-album="Weekend in the City">
+        <img src="https://picsum.photos/seed/person32/800/950" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item" data-category="portraits" data-album="James - Outdoor Shoot">
+        <img src="https://picsum.photos/seed/person33/800/600" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item" data-category="lifestyle" data-album="Weekend in the City">
+        <img src="https://picsum.photos/seed/person34/800/1050" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item" data-category="portraits" data-album="James - Outdoor Shoot">
+        <img src="https://picsum.photos/seed/person35/800/850" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+      <figure class="masonry-item" data-category="lifestyle" data-album="Weekend in the City">
+        <img src="https://picsum.photos/seed/person36/800/700" alt="" loading="lazy" />
+        <button class="like-btn" aria-label="Save image" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+        </button>
+      </figure>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="about">
+    <h2 class="footer-heading">Get notified with new projects, gear and stories.</h2>
+    <form class="subscribe-form" id="contact">
+      <input type="email" placeholder="Email Address" aria-label="Email Address" required />
+      <button type="submit">Subscribe</button>
+    </form>
+
+    <h3 class="social-heading">Daniel Mkama On Social Media</h3>
+    <div class="social-icons">
+      <a href="#" aria-label="YouTube">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#000"/><path d="M10 8.3l6.2 3.7-6.2 3.7z" fill="#fff"/></svg>
+      </a>
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="#000" stroke="none"/></svg>
+      </a>
+      <a href="#" aria-label="Substack">
+        <svg viewBox="0 0 24 24" fill="#000"><rect x="3" y="3" width="18" height="3.4"/><rect x="3" y="8.3" width="18" height="3.4"/><path d="M3 13.6h18v2L12 21 3 15.6z"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-like" aria-label="Save image" type="button">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
+    </button>
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <div class="lightbox-album">
+      <span class="lightbox-album-name"></span><span class="lightbox-album-counter"></span>
+    </div>
+    <button class="lightbox-prev" aria-label="Previous image">&#10094;</button>
+    <div class="lightbox-media">
+      <img class="lightbox-image" src="" alt="" />
+    </div>
+    <div class="lightbox-counter"></div>
+    <button class="lightbox-next" aria-label="Next image">&#10095;</button>
+  </div>
+
+  <script src="/script.js?v=15"></script>
+</body>
+</html>
