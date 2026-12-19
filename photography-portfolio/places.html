@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -51,74 +51,80 @@
         Replace each src below with your own photo, e.g. "images/your-photo.jpg",
         until Sanity content is live. Keep the figure/img/button structure so the
         hover + like icon still work.
+
+        data-album groups photos of the same place: give every shot of that
+        place the same data-album value (it's just a label, any text works)
+        and clicking into the lightbox will only flip through that group,
+        not every photo on the page. Once Sanity content loads, this comes
+        from an "album" field on each photo there instead.
       -->
-      <figure class="masonry-item">
+      <figure class="masonry-item" data-album="Eiffel Tower, Paris">
         <img src="https://picsum.photos/seed/place1/800/1000" alt="" loading="lazy" />
         <button class="like-btn" aria-label="Save image" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
         </button>
       </figure>
-      <figure class="masonry-item">
+      <figure class="masonry-item" data-album="Eiffel Tower, Paris">
         <img src="https://picsum.photos/seed/place2/800/650" alt="" loading="lazy" />
         <button class="like-btn" aria-label="Save image" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
         </button>
       </figure>
-      <figure class="masonry-item">
+      <figure class="masonry-item" data-album="Eiffel Tower, Paris">
         <img src="https://picsum.photos/seed/place3/800/1100" alt="" loading="lazy" />
         <button class="like-btn" aria-label="Save image" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
         </button>
       </figure>
-      <figure class="masonry-item">
+      <figure class="masonry-item" data-album="Shibuya Crossing, Tokyo">
         <img src="https://picsum.photos/seed/place4/800/900" alt="" loading="lazy" />
         <button class="like-btn" aria-label="Save image" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
         </button>
       </figure>
-      <figure class="masonry-item">
+      <figure class="masonry-item" data-album="Shibuya Crossing, Tokyo">
         <img src="https://picsum.photos/seed/place5/800/700" alt="" loading="lazy" />
         <button class="like-btn" aria-label="Save image" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
         </button>
       </figure>
-      <figure class="masonry-item">
+      <figure class="masonry-item" data-album="Shibuya Crossing, Tokyo">
         <img src="https://picsum.photos/seed/place6/800/1000" alt="" loading="lazy" />
         <button class="like-btn" aria-label="Save image" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
         </button>
       </figure>
-      <figure class="masonry-item">
+      <figure class="masonry-item" data-album="Grand Canyon, Arizona">
         <img src="https://picsum.photos/seed/place7/800/750" alt="" loading="lazy" />
         <button class="like-btn" aria-label="Save image" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
         </button>
       </figure>
-      <figure class="masonry-item">
+      <figure class="masonry-item" data-album="Grand Canyon, Arizona">
         <img src="https://picsum.photos/seed/place8/800/950" alt="" loading="lazy" />
         <button class="like-btn" aria-label="Save image" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
         </button>
       </figure>
-      <figure class="masonry-item">
+      <figure class="masonry-item" data-album="Grand Canyon, Arizona">
         <img src="https://picsum.photos/seed/place9/800/600" alt="" loading="lazy" />
         <button class="like-btn" aria-label="Save image" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
         </button>
       </figure>
-      <figure class="masonry-item">
+      <figure class="masonry-item" data-album="Santorini, Greece">
         <img src="https://picsum.photos/seed/place10/800/1050" alt="" loading="lazy" />
         <button class="like-btn" aria-label="Save image" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
         </button>
       </figure>
-      <figure class="masonry-item">
+      <figure class="masonry-item" data-album="Santorini, Greece">
         <img src="https://picsum.photos/seed/place11/800/850" alt="" loading="lazy" />
         <button class="like-btn" aria-label="Save image" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
         </button>
       </figure>
-      <figure class="masonry-item">
+      <figure class="masonry-item" data-album="Santorini, Greece">
         <img src="https://picsum.photos/seed/place12/800/700" alt="" loading="lazy" />
         <button class="like-btn" aria-label="Save image" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.6-9.8-9C.6 8.6 1.9 4.9 5.3 3.9c2-.6 4 .1 5.3 1.7l1.4 1.7 1.4-1.7c1.3-1.6 3.3-2.3 5.3-1.7 3.4 1 4.7 4.7 3.1 8.1-2.6 4.4-9.8 9-9.8 9z"/></svg>
@@ -161,6 +167,6 @@
     <button class="lightbox-next" aria-label="Next image">&#10095;</button>
   </div>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>

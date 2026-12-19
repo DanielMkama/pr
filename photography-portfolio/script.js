@@ -40,7 +40,7 @@ async function fetchPhotos() {
   const page = document.body.dataset.gallery || 'home';
   const baseQuery = GALLERY_QUERIES[page] || GALLERY_QUERIES.home;
   const query = encodeURIComponent(
-    `${baseQuery} | order(order asc, _createdAt desc){_id, category, alt, "imageUrl": image.asset->url}`
+    `${baseQuery} | order(order asc, _createdAt desc){_id, category, album, alt, "imageUrl": image.asset->url}`
   );
   const url = `https://${SANITY_PROJECT_ID}.apicdn.sanity.io/v${SANITY_API_VERSION}/data/query/${SANITY_DATASET}?query=${query}`;
 
@@ -67,6 +67,7 @@ function renderPhotos(photos) {
     const figure = document.createElement('figure');
     figure.className = 'masonry-item';
     if (photo.category) figure.dataset.category = photo.category;
+    if (photo.album) figure.dataset.album = photo.album;
 
     const img = document.createElement('img');
     img.src = `${photo.imageUrl}?w=800&auto=format`;
@@ -202,13 +203,21 @@ const lightboxLike = document.querySelector('.lightbox-like');
 let lightboxItems = [];
 let lightboxIndex = 0;
 
-// With no category, every visible item counts (pages/placeholders that
-// don't tag categories); with one, only items from that same album so
-// prev/next stays within the photo you actually opened.
-function getVisibleItems(category) {
+// Groups the clicked photo belongs to, most specific first: its own
+// album (the same place/thing/person, multiple shots) if it has one,
+// else its category (e.g. portraits vs lifestyle), else every visible
+// photo on the page. This is what keeps prev/next inside the right set.
+function getVisibleItems(item) {
   const items = Array.from(document.querySelectorAll('.masonry-item:not(.filtered-out)'));
-  if (!category) return items;
-  return items.filter((item) => item.dataset.category === category);
+  if (!item) return items;
+
+  const album = item.dataset.album;
+  if (album) return items.filter((i) => i.dataset.album === album);
+
+  const category = item.dataset.category;
+  if (category) return items.filter((i) => i.dataset.category === category);
+
+  return items;
 }
 
 function showLightboxImage() {
@@ -323,7 +332,7 @@ document.addEventListener('click', (e) => {
   if (!img) return;
 
   const item = img.closest('.masonry-item');
-  const items = getVisibleItems(item.dataset.category);
+  const items = getVisibleItems(item);
   const index = items.indexOf(item);
   if (index !== -1) openLightbox(items, index);
 });
