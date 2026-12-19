@@ -67,10 +67,12 @@ a {
 }
 
 .site-name {
-  font-family: 'Untitled Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'Special Elite', 'Courier New', monospace;
   font-weight: 400;
   font-size: 13px;
   line-height: 18px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
   color: rgb(0, 0, 0);
 }
 
@@ -78,6 +80,15 @@ a {
   display: flex;
   align-items: center;
   gap: 24px;
+}
+
+.header-links a {
+  font-family: 'Volkhov', Georgia, serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
 .footer-left {
