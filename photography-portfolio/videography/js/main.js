@@ -115,7 +115,7 @@ function buildThumbnailElement(media, altText) {
     mediaWrap.className = "slide-media slide-media-clickable";
     mediaWrap.appendChild(buildMediaElement(slide.media, slide.project.name));
     mediaWrap.addEventListener("click", () => {
-      window.location.href = "project.html?slug=" + encodeURIComponent(slide.project.slug);
+      window.location.href = "/videography/project.html?slug=" + encodeURIComponent(slide.project.slug);
     });
 
     section.appendChild(mediaWrap);
@@ -189,7 +189,7 @@ function buildThumbnailElement(media, altText) {
 
     const a = document.createElement("a");
     a.className = "archive-thumb";
-    a.href = "project.html?slug=" + encodeURIComponent(slide.project.slug);
+    a.href = "/videography/project.html?slug=" + encodeURIComponent(slide.project.slug);
     a.title = slide.project.name;
 
     a.appendChild(buildThumbnailElement(slide.media, slide.project.name));
@@ -320,7 +320,7 @@ function buildThumbnailElement(media, altText) {
     if (others.length) {
       others.forEach((other) => {
         const a = document.createElement("a");
-        a.href = "project.html?slug=" + encodeURIComponent(other.slug);
+        a.href = "/videography/project.html?slug=" + encodeURIComponent(other.slug);
         a.title = other.name;
         const firstMedia = (other.media || [])[0];
         if (firstMedia) {
