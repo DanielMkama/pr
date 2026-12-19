@@ -68,6 +68,7 @@ function renderPhotos(photos) {
     figure.className = 'masonry-item';
     if (photo.category) figure.dataset.category = photo.category;
     if (photo.album) figure.dataset.album = photo.album;
+    if (photo._id) figure.dataset.photoId = photo._id;
 
     const img = document.createElement('img');
     img.src = `${photo.imageUrl}?w=800&auto=format`;
@@ -97,6 +98,35 @@ document.addEventListener('DOMContentLoaded', async () => {
   const sub = pathSub || (hash === 'portraits' || hash === 'lifestyle' ? hash : null);
   if (sub) {
     applyFilter(sub);
+  }
+
+  // Arriving via a shared single-photo link (?photo=<id>) opens straight
+  // into that photo instead of the plain grid.
+  const sharedId = new URLSearchParams(window.location.search).get('photo');
+  if (sharedId) {
+    const item = findItemByPhotoId(sharedId);
+    if (item) {
+      const items = getVisibleItems(item);
+      const index = items.indexOf(item);
+      if (index !== -1) openLightbox(items, index, { push: false });
+    }
+  }
+});
+
+// Keeps the lightbox in sync with the browser's own back/forward
+// buttons: landing on an entry with ?photo=<id> shows that photo,
+// landing on one without it closes the lightbox.
+window.addEventListener('popstate', () => {
+  const id = new URLSearchParams(window.location.search).get('photo');
+  if (id) {
+    const item = findItemByPhotoId(id);
+    if (item) {
+      const items = getVisibleItems(item);
+      const index = items.indexOf(item);
+      if (index !== -1) openLightbox(items, index, { push: false });
+    }
+  } else if (lightbox && lightbox.classList.contains('open')) {
+    closeLightbox(true);
   }
 });
 
@@ -208,6 +238,27 @@ const lightboxAlbumCounter = document.querySelector('.lightbox-album-counter');
 const lightboxCounter = document.querySelector('.lightbox-counter');
 let lightboxItems = [];
 let lightboxIndex = 0;
+// True only when the lightbox's current history entry was pushed by us
+// (a click, not a direct/shared link load) — tells closeLightbox whether
+// it's safe to go "back" to the gallery or whether it should just strip
+// the ?photo= param from the current entry instead.
+let lightboxPushedState = false;
+
+function buildPhotoUrl(id) {
+  const url = new URL(window.location.href);
+  url.searchParams.set('photo', id);
+  return url.pathname + url.search + url.hash;
+}
+
+function buildCleanUrl() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete('photo');
+  return url.pathname + url.search + url.hash;
+}
+
+function findItemByPhotoId(id) {
+  return Array.from(document.querySelectorAll('.masonry-item')).find((el) => el.dataset.photoId === id) || null;
+}
 
 function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
@@ -257,6 +308,13 @@ function showLightboxImage() {
   if (lightboxCounter) {
     lightboxCounter.textContent = counterText;
   }
+
+  // Keep the address bar pointing at whichever photo is currently shown
+  // (including after prev/next) so copying it always shares this photo.
+  const id = item.dataset.photoId;
+  if (id) {
+    history.replaceState({ photoId: id }, '', buildPhotoUrl(id));
+  }
 }
 
 const LIGHTBOX_FLY_MS = 380;
@@ -296,10 +354,19 @@ function flyImageIn() {
   });
 }
 
-function openLightbox(items, startIndex) {
+function openLightbox(items, startIndex, { push = true } = {}) {
   lightboxItems = items;
   if (!lightboxItems.length) return;
   lightboxIndex = startIndex;
+
+  if (push) {
+    const id = lightboxItems[lightboxIndex]?.dataset.photoId;
+    if (id) {
+      history.pushState({ photoId: id }, '', buildPhotoUrl(id));
+      lightboxPushedState = true;
+    }
+  }
+
   showLightboxImage();
   lightbox.classList.add('open');
   lockScroll();
@@ -311,7 +378,7 @@ function openLightbox(items, startIndex) {
   }
 }
 
-function closeLightbox() {
+function closeLightbox(fromPopstate = false) {
   if (!lightbox.classList.contains('open') || lightbox.classList.contains('closing')) return;
   if (lightbox.contains(document.activeElement)) {
     document.activeElement.blur();
@@ -342,6 +409,20 @@ function closeLightbox() {
     lightbox.classList.remove('open');
     unlockScroll();
   }
+
+  // The popstate handler already moved history for us (back/forward) —
+  // don't touch it again, just update the UI above. Otherwise, either
+  // step back out of the entry we pushed when opening (click-opened), or,
+  // if this photo was the page's own URL (a shared link, nothing of ours
+  // to go back to), just strip ?photo= from the current entry in place.
+  if (!fromPopstate) {
+    if (lightboxPushedState) {
+      history.back();
+    } else {
+      history.replaceState(null, '', buildCleanUrl());
+    }
+  }
+  lightboxPushedState = false;
 }
 
 function showPrev() {
@@ -365,9 +446,11 @@ document.addEventListener('click', (e) => {
 });
 
 // Clicking the zoomed image again returns to the grid view (no further zoom).
-lightboxImage.addEventListener('click', closeLightbox);
+// Wrapped so the click Event isn't passed through as closeLightbox's own
+// fromPopstate argument.
+lightboxImage.addEventListener('click', () => closeLightbox());
 
-document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+document.querySelector('.lightbox-close').addEventListener('click', () => closeLightbox());
 document.querySelector('.lightbox-prev').addEventListener('click', showPrev);
 document.querySelector('.lightbox-next').addEventListener('click', showNext);
 
