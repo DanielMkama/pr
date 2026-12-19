@@ -633,14 +633,6 @@ body {
   background: linear-gradient(135deg, #5b4b9e 0%, #9c4f8f 55%, #e08a4f 100%);
 }
 
-.connect-btn.youtube {
-  background: linear-gradient(135deg, #ff4e4e, #cc1f1f);
-}
-
-.connect-btn.substack {
-  background: linear-gradient(135deg, #ff7a3d, #ff6719);
-}
-
 .connect-email {
   font-family: 'Quicksand', sans-serif;
   font-weight: 700;
@@ -687,6 +679,60 @@ body {
     font-size: 0.82rem;
     line-height: 1.35;
   }
+}
+
+/* ---------- About page ---------- */
+
+.about-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 5rem;
+  text-align: center;
+}
+
+.about-intro {
+  font-family: 'Volkhov', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #111111;
+  margin-bottom: 2.25rem;
+}
+
+.about-text {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 21px;
+  color: #000000;
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+}
+
+.about-signoff {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 21px;
+  color: #000000;
+  margin: 2.25rem auto 2.5rem;
+}
+
+.about-signoff strong {
+  font-weight: 700;
+}
+
+.about-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2rem;
+  background: #5c7a8a;
+  color: #ffffff;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
 }
 
 /* ---------- Mobile header / nav ---------- */
