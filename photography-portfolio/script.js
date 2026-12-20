@@ -1,16 +1,3 @@
-// The header is fixed (not in normal flow), so its real height is fed back
-// in as a CSS variable — used to push page content below it and to offset
-// scroll-to-section targets — instead of guessing a fixed px value that
-// would drift out of sync whenever the header's own size changes.
-function setHeaderHeightVar() {
-  const header = document.querySelector('.site-header');
-  if (header) {
-    document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
-  }
-}
-setHeaderHeightVar();
-window.addEventListener('resize', setHeaderHeightVar);
-
 const SANITY_PROJECT_ID = 'vfppkkyz';
 const SANITY_DATASET = 'production';
 const SANITY_API_VERSION = '2024-01-01';
@@ -78,6 +65,16 @@ async function fetchPhotos() {
   }
 }
 
+// Sanity asset URLs end in "-<width>x<height>.<ext>" (e.g. ...-2000x3000.jpg).
+// Reading that back out lets us set width/height attributes on the <img>
+// before it ever loads, so the browser reserves the right amount of space
+// up front instead of the masonry grid reflowing under you as each image
+// comes in.
+function getImageDimensions(url) {
+  const match = url.match(/-(\d+)x(\d+)\.\w+$/);
+  return match ? { width: Number(match[1]), height: Number(match[2]) } : null;
+}
+
 function renderPhotos(photos) {
   const gallery = document.querySelector('.masonry');
   if (!gallery || !photos.length) return;
@@ -97,6 +94,12 @@ function renderPhotos(photos) {
     img.src = `${photo.imageUrl}?w=800&auto=format`;
     img.alt = photo.alt || '';
     img.loading = 'lazy';
+
+    const dimensions = getImageDimensions(photo.imageUrl);
+    if (dimensions) {
+      img.width = dimensions.width;
+      img.height = dimensions.height;
+    }
 
     const btn = document.createElement('button');
     btn.className = 'like-btn';
