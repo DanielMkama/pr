@@ -1,3 +1,16 @@
+// The header is fixed (not in normal flow), so its real height is fed back
+// in as a CSS variable — used to push page content below it and to offset
+// scroll-to-section targets — instead of guessing a fixed px value that
+// would drift out of sync whenever the header's own size changes.
+function setHeaderHeightVar() {
+  const header = document.querySelector('.site-header');
+  if (header) {
+    document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+  }
+}
+setHeaderHeightVar();
+window.addEventListener('resize', setHeaderHeightVar);
+
 const SANITY_PROJECT_ID = 'vfppkkyz';
 const SANITY_DATASET = 'production';
 const SANITY_API_VERSION = '2024-01-01';
@@ -19,8 +32,17 @@ const GALLERY_QUERIES = {
 // with mobile browsers' dynamic address bar and makes the page jump
 // once the overlay closes) it never touches scroll position at all.
 let scrollLockCount = 0;
+// While scroll is locked (overflow: hidden), the browser's own scroll
+// restoration — e.g. from history.back() while the lightbox closes — can
+// silently reset scrollY to 0 before we unlock. Saving and re-applying it
+// ourselves on unlock means the page always lands back where it was,
+// instead of wherever that race happened to leave it.
+let savedScrollY = 0;
 
 function lockScroll() {
+  if (scrollLockCount === 0) {
+    savedScrollY = window.scrollY;
+  }
   scrollLockCount += 1;
   document.documentElement.classList.add('scroll-locked');
 }
@@ -29,6 +51,7 @@ function unlockScroll() {
   scrollLockCount = Math.max(0, scrollLockCount - 1);
   if (scrollLockCount === 0) {
     document.documentElement.classList.remove('scroll-locked');
+    window.scrollTo({ top: savedScrollY, left: 0, behavior: 'auto' });
   }
 }
 
