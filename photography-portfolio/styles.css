@@ -231,25 +231,22 @@ body {
 
 .site-footer {
   max-width: 900px;
-  margin: 6rem auto 5rem;
-  padding: 0 1.5rem;
+  margin: 0 auto;
+  padding: 80px 20px 64px;
   text-align: center;
 }
 
 .footer-heading {
   font-family: 'Volkhov', Georgia, serif;
-  font-size: 15px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 500;
   line-height: 24px;
-  color: #404040;
-  margin-bottom: 2.25rem;
+  color: #111111;
+  text-align: center;
+  margin-bottom: 24px;
 }
 
 @media (max-width: 640px) {
-  .site-footer {
-    padding: 0 1rem;
-  }
-
   .footer-heading {
     white-space: nowrap;
   }
@@ -259,37 +256,40 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 1rem;
-  max-width: 680px;
-  margin: 0 auto 4.5rem;
+  gap: 8px;
+  max-width: 450px;
+  margin: 0 auto 44px;
 }
 
 .subscribe-form input {
   flex: 1;
-  padding: 0.55rem 1.4rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #d4d4d4;
+  border-radius: 4px;
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1rem;
+  font-size: 15px;
   color: #333333;
   outline: none;
 }
 
 .subscribe-form input::placeholder {
-  color: #c2b9ab;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 15px;
+  color: #9a9a9a;
 }
 
 .subscribe-form button {
-  width: 238px;
-  height: 37px;
+  width: 140px;
+  height: 46px;
   padding: 0;
   background: #000000;
   color: #ffffff;
   border: none;
-  border-radius: 6px;
-  font-family: 'Inter', Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  font-size: 0.8rem;
+  border-radius: 4px;
+  font-family: 'Volkhov', Georgia, serif;
+  font-weight: 600;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
@@ -302,11 +302,11 @@ body {
   opacity: 0.85;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 480px) {
   .subscribe-form {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.75rem;
+    gap: 8px;
     width: 100%;
     padding: 0 1.25rem;
   }
@@ -322,26 +322,27 @@ body {
 }
 
 .social-heading {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.1rem;
-  font-weight: 500;
+  font-family: 'Volkhov', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
   color: #111111;
-  margin-bottom: 1.75rem;
+  text-align: center;
+  margin-bottom: 16px;
 }
 
 .social-icons {
   display: flex;
   justify-content: center;
-  gap: 0.1rem;
+  align-items: center;
+  gap: 16px;
 }
 
 .social-icons a {
-  width: 40px;
-  height: 40px;
+  width: auto;
+  height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
   transition: opacity 0.2s ease;
 }
 
@@ -350,8 +351,8 @@ body {
 }
 
 .social-icons svg {
-  width: 22px;
-  height: 22px;
+  width: 17px;
+  height: 17px;
 }
 
 /* ---------- Lightbox ---------- */
